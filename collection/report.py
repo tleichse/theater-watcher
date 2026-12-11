@@ -35,8 +35,27 @@ def save_run(results, started_at, finished_at, filtered, last_action_id):
 
 
 def latest_run():
-    runs = sorted(REPORT_DIR.glob('*-collect.json'))
+    # The daily Coffeepaste-only collect (T-017) must not take the weekly run's extraction numbers.
+    runs = [path for path in sorted(REPORT_DIR.glob('*-collect.json')) if not _load(path)['filtered']]
     return runs[-1] if runs else None
+
+
+def partial_run_failures(started):
+    runs = [_load(path) for path in sorted(REPORT_DIR.glob('*-collect.json'))]
+    earlier = [run for run in runs if datetime.fromisoformat(run['started_at']) < started]
+    full = [datetime.fromisoformat(run['started_at']) for run in earlier if not run['filtered']]
+    since = max(full, default=None)
+    return [
+        (datetime.fromisoformat(run['started_at']), result)
+        for run in earlier
+        if run['filtered'] and (since is None or datetime.fromisoformat(run['started_at']) > since)
+        for result in run['results']
+        if result['error'] and not result['blocked']
+    ]
+
+
+def _load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def write_report(run_path):
@@ -103,6 +122,15 @@ def render(run):
     if failed:
         lines += ['', '### Failed', '', '| Source | Error |', '|---|---|']
         lines += [f"| {r['source']} | {r['error'][:150].replace('|', '/')} |" for r in failed]
+    if not run['filtered']:
+        # A gap the daily Coffeepaste run saw would otherwise sit in a report nobody opens.
+        earlier = partial_run_failures(started)
+        if earlier:
+            lines += ['', '### Failed in partial runs since the last full collect', '', '| Run | Source | Error |', '|---|---|---|']
+            lines += [
+                f"| {when.astimezone():%Y-%m-%d %H:%M} | {r['source']} | {r['error'][:300].replace('|', '/')} |"
+                for when, r in earlier
+            ]
     silent = sorted(result['source'] for result in ok if result['source'] not in ever)
     lines += _details(f'Reached, but never produced a listing ({len(silent)})', silent)
     lines += _details(

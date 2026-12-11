@@ -74,16 +74,24 @@ uv run python manage.py collect
 Each source prints `N new, M updated`. A line in red means that source failed this time. The
 rest still ran, so there's nothing to fix unless the same source keeps failing. Sites that the
 work network's filter blocks aren't listed in red; they're grouped in one line at the end. They
-come through when you collect from another network (home Wi-Fi, a phone hotspot). Why twice a
-week: Coffeepaste only shows about the last 5 days of posts
-([GOTCHAS.md](GOTCHAS.md#coffeepaste-only-shows-its-newest-20-classifieds-to-a-plain-http-client)).
-If there's no time for the full run (about an hour), collect at least Coffeepaste, which takes
-seconds:
-```sh
-uv run python manage.py collect --source coffeepaste
+come through when you collect from another network (home Wi-Fi, a phone hotspot).
+
+Coffeepaste only shows its newest ~20 posts, about 5 to 9 days' worth
+([GOTCHAS.md](GOTCHAS.md#coffeepaste-only-shows-its-newest-20-classifieds-to-a-plain-http-client)),
+so a Windows scheduled task, **theater-watcher Coffeepaste daily**, collects it alone every day at
+13:00 (or as soon as the laptop is on after that). Its output goes to
+`data/coffeepaste-daily.log`. To set it up on a new machine, run this once in PowerShell from the
+project folder:
+```powershell
+$uv = (Get-Command uv).Source
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -WorkingDirectory (Get-Location) -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -Command `"& '$uv' run python manage.py collect --source coffeepaste *>&1 | Out-File -Append -Encoding utf8 data\coffeepaste-daily.log`""
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+Register-ScheduledTask -TaskName "theater-watcher Coffeepaste daily" -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 1:00PM) -Settings $settings
 ```
-If more than 5 days have gone by anyway, posts in between are lost silently. The same gotcha
-entry explains how to recover them through a browser.
+If a collect finds that none of the posts on the page were seen before, `coffeepaste` fails in red
+with `PossibleGap` and the date posts may be missing from. A daily run's gap also shows in the
+next full report, under **Failed in partial runs since the last full collect**. Recover the posts
+as the same gotcha entry explains.
 
 At the end, `collect` writes a report to `data/digests/reports/<date>-<time>-report.md`. Check
 two lines in it. **Visited this run** should equal **Active sources**; if it's lower, the report

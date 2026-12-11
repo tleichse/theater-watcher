@@ -8,6 +8,13 @@ Enhancements / Ops. Write one bullet per shipped change, starting with `[area]` 
 the result a user sees, not internal reasoning. Add the bullet in the same change that flips
 the task to `done`. -->
 
+## 2026-12-11
+
+### Fixes
+- [collection] Coffeepaste is collected every day by a scheduled task, so posts no longer scroll
+  off its 20-post list unseen; a collect that may have missed posts now says so, and the weekly
+  report lists gaps found by the daily runs. 16 missed posts since late September were recovered.
+
 ## 2026-10-08
 
 ### Enhancements

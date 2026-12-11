@@ -47,6 +47,14 @@ in a real browser the list's "PROXIMO" button does page back (5 pages ≈ 100 po
 `/classificado/` links, then pass each missing URL to the coffeepaste adapter as `list_url`.
 Every detail page carries its own item in the same content bundle. `latest.xml` exists but is
 empty.
+**Recurred:** 2026-12-11, [T-017](tasks/T-017-coffeepaste-no-gaps.md). Paging back through 21
+pages found 16 posts from since 2026-09-25 that were never collected (gaps on 09-25, 10-28/29,
+11-09 and 11-30), five of them castings that had closed by then. Now a scheduled task collects
+Coffeepaste daily, and the adapter fails with `PossibleGap` when none of the listed posts is known.
+To backfill, in the browser collect the `/classificado/` links while clicking
+`.bl-pagination-next` (20 per page; a script in the page can loop it), compare them with the
+stored URLs, and pass each missing one to the adapter as `list_url`; keep only the item whose URL
+matches, since a detail page's bundle also lists other posts.
 
 ### Some company sites look dead from the work network but aren't
 On the work network, a few theatre company sites (Escola de Mulheres, Teatro das Beiras,

@@ -22,19 +22,26 @@ FIELDS = [
 ]
 
 
+class PossibleGap(Exception):
+    pass
+
+
 def collect(fetcher, config, known_urls):
     page = fetcher.get(config['list_url'])
     bundle = fetcher.get(BUNDLE_URL.search(page).group(0))
     content = json.loads(bundle[bundle.index('=') + 1:].strip().rstrip(';'))
     seen = set()
+    gaps = []
     for repeater in content.values():
         if not isinstance(repeater, dict):
             continue
         related = repeater.get('related') or {}
-        for item in repeater.get('items', []):
-            if 'datetime_publication_date' not in item:
-                continue
-            url = LISTING_URL.format(_value(item['_slug']))
+        items = [item for item in repeater.get('items', []) if 'datetime_publication_date' in item]
+        urls = [LISTING_URL.format(_value(item['_slug'])) for item in items]
+        # The page holds only the newest posts; if none of them is known, older ones scrolled off unseen.
+        if known_urls and urls and not known_urls.intersection(urls):
+            gaps.append((len(urls), min(item['datetime_publication_date'][:10] for item in items)))
+        for item, url in zip(items, urls):
             if url in seen:
                 continue
             seen.add(url)
@@ -44,6 +51,11 @@ def collect(fetcher, config, known_urls):
                 text=_text(item, related),
                 published_at=datetime.fromisoformat(item['datetime_publication_date']),
             )
+    if gaps:
+        raise PossibleGap('; '.join(
+            f'none of the {count} posts listed was seen before, posts older than {oldest} may be missing'
+            for count, oldest in gaps
+        ) + ' (backfill: see GOTCHAS)')
 
 
 def _text(item, related):

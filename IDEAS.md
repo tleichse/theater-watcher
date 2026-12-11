@@ -158,3 +158,14 @@ today's date that ends with `→ folded into T-XXX`. -->
   → folded into [T-016](tasks/T-016-silent-sources.md)
 - "yes, fix the "Sem organização" action" (an approved action whose organisation was a
   placeholder) → no task; recorded in [GOTCHAS](GOTCHAS.md#review)
+
+## 2026-12-11
+- "in the collecting part of the search, are we doing everything we can to ensure we get all the
+  new listings from the websites? Is there also a way to get instagram posts, for example from
+  "+umcasting", an instagram page in Portugual or from "gepac"? I am afraid that we could not be
+  getting all the listings that exist because of policies of webistes or beacuse we are not
+  looking close enough or going to the relevant subpages inside the webiste. What do you
+  propose?"
+- "let's do 1, 3, 4, and then 2 (i would need to work on a lot for this last one)"
+  → [T-017](tasks/T-017-coffeepaste-no-gaps.md), [T-018](tasks/T-018-javascript-sites.md),
+  [T-019](tasks/T-019-silent-sources-audit.md), [T-020](tasks/T-020-instagram-accounts.md)

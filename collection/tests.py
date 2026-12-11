@@ -1,5 +1,7 @@
 import json
+import tempfile
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest.mock import patch
 
 import requests
@@ -14,7 +16,8 @@ from .collect import collect_source, prune_raw_text, sync_sources
 from .extraction import export_pending, import_drafts
 from .http import Disallowed, Fetcher
 from .models import RawListing
-from .report import render
+from . import report
+from .report import latest_run, render
 from .sources import ORGANISATION_FILES, SOURCES, company_sources, load_organisations
 
 
@@ -194,6 +197,35 @@ class AdapterTests(SimpleTestCase):
             self.assertIn(expected, listing.text)
         for leaked in ['secret@example.org', 'voz@example.org', '912 345 678']:
             self.assertNotIn(leaked, listing.text)
+
+    def coffeepaste_fetcher(self, *slugs):
+        items = [
+            {'_slug': {'all': slug}, '_title': {'all': slug}, 'datetime_publication_date': f'2026-12-0{day}T10:00:00Z'}
+            for day, slug in enumerate(slugs, start=1)
+        ]
+        bundle_url = 'https://cdn.bndlyr.com/x/_p/content.abc_0.js?v=1'
+        return fetcher_for({
+            'https://c.pt/classificados/': (200, f'<script src="{bundle_url}"></script>'),
+            bundle_url: (200, 'window.BndLyrContent = ' + json.dumps({'r1': {'items': items}}) + ';'),
+        })
+
+    def test_coffeepaste_flags_a_gap_after_yielding_when_no_listed_post_is_known(self):
+        fetcher = self.coffeepaste_fetcher('novo-a', 'novo-b')
+        collected = []
+        with self.assertRaises(coffeepaste.PossibleGap) as raised:
+            for listing in coffeepaste.collect(fetcher, {'list_url': 'https://c.pt/classificados/'}, {'https://www.coffeepaste.com/en/classificado/antigo/'}):
+                collected.append(listing.url)
+        self.assertEqual(len(collected), 2)
+        self.assertEqual(
+            str(raised.exception),
+            'none of the 2 posts listed was seen before, posts older than 2026-12-01 may be missing (backfill: see GOTCHAS)',
+        )
+
+    def test_coffeepaste_no_gap_when_a_listed_post_is_known_or_nothing_is(self):
+        known = {'https://www.coffeepaste.com/en/classificado/antigo/'}
+        listings = list(coffeepaste.collect(self.coffeepaste_fetcher('novo', 'antigo'), {'list_url': 'https://c.pt/classificados/'}, known))
+        self.assertEqual(len(listings), 2)
+        self.assertEqual(len(list(coffeepaste.collect(self.coffeepaste_fetcher('novo'), {'list_url': 'https://c.pt/classificados/'}, set()))), 1)
 
     def test_ica_keeps_matching_rows_with_unique_urls(self):
         table = """<table><tr><th>ANO</th><th>TIPO</th><th>FILME</th><th>REALIZADOR</th><th>PRODUTOR</th></tr>
@@ -602,3 +634,31 @@ class RunReportTests(TestCase):
     def test_report_warns_when_only_some_sources_were_visited(self):
         report = render(self.run_for([self.result('co-a')], filtered=True))
         self.assertIn('**Partial run: 1 of 3 active sources were visited** (`--source` filter).', report)
+
+    def save(self, directory, name, run):
+        (Path(directory) / f'{name}-collect.json').write_text(json.dumps(run), encoding='utf-8')
+
+    def test_latest_run_skips_partial_runs(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(report, 'REPORT_DIR', Path(directory)):
+            self.save(directory, '2026-12-01-0900', self.run_for([self.result('co-a')]))
+            self.save(directory, '2026-12-02-0900', self.run_for([self.result('co-a')], filtered=True))
+            self.assertEqual(latest_run().name, '2026-12-01-0900-collect.json')
+
+    def test_full_report_lists_failures_of_partial_runs_since_the_previous_full_run(self):
+        now = dj_timezone.now()
+        def run_at(days_ago, results, filtered):
+            run = self.run_for(results, filtered)
+            run['started_at'] = (now - timedelta(days=days_ago)).isoformat()
+            return run
+        with tempfile.TemporaryDirectory() as directory, patch.object(report, 'REPORT_DIR', Path(directory)):
+            self.save(directory, 'a', run_at(9, [self.result('co-a', error='PossibleGap: before the last full run')], True))
+            self.save(directory, 'b', run_at(8, [self.result('co-a')], False))
+            self.save(directory, 'c', run_at(3, [self.result('co-a', error='PossibleGap: posts older than 2026-12-01 may be missing')], True))
+            self.save(directory, 'd', run_at(2, [self.result('pr-c', error='SSLError: self-signed certificate', blocked=True)], True))
+            full = render(self.run_for([self.result('co-a')]))
+            partial = render(self.run_for([self.result('co-a')], filtered=True))
+        self.assertIn('### Failed in partial runs since the last full collect', full)
+        self.assertIn('| co-a | PossibleGap: posts older than 2026-12-01 may be missing |', full)
+        self.assertNotIn('before the last full run', full)
+        self.assertNotIn('pr-c', full.split('### Failed in partial runs')[1].split('<details>')[0])
+        self.assertNotIn('Failed in partial runs', partial)
