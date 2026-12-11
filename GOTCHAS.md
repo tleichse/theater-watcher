@@ -130,9 +130,20 @@ inflections. A stem also matches inside other words: `curso` matched "Re**curso*
 almost every institution links, and filled extraction with ESMAE staff pages. Matching the whole
 address had the same effect (every page under Jobra's `/cursos-…-inscricoes-abertas/` matched).
 Found extracting the first big collect in [T-016](tasks/T-016-silent-sources.md).
-**Fix:** anchor a stem that is also a common word ending with `` (`curso`), and match only
+**Fix:** anchor a stem that is also a common word ending with `\b` (`\bcurso`), and match only
 the last segment of an address. Check a new stem against "Recursos", "concurso" and similar
 before adding it.
+**Recurred:** 2026-12-11, [T-018](tasks/T-018-javascript-sites.md): `atriz` matched
+`9-beatriz-pereira`, a performer's page in Teatro do Frio's sitemap, once sitemaps were read. `ator`,
+`atriz`, `actor` and `actriz` are now anchored with `\b` too.
+
+### GEPAC's site refuses automated clients
+`gepac.gov.pt` is a Nuxt app whose content comes from a CMS API, but CloudFront answers a
+non-browser client with a 403 "Request blocked", robots.txt included, and the API returns 404 to a
+plain request. Found while looking for an API behind JavaScript-built sites in
+[T-018](tasks/T-018-javascript-sites.md).
+**Fix:** don't work around the block (no faked browser headers). GEPAC's notices are also listed on
+Cultura Portugal's *Criar › Apoios* page, collected as `cultura-portugal`.
 
 ## Extraction
 

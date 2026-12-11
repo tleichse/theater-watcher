@@ -10,6 +10,14 @@ the task to `done`. -->
 
 ## 2026-12-11
 
+### Features
+- [collection] Calls listed on the Ministry of Culture's portal (Cultura Portugal › Apoios) are
+  collected, including GEPAC's funding notices.
+
+### Enhancements
+- [collection] Sites whose menus are built in JavaScript are now read through their sitemaps, so
+  new course and call pages on them are found.
+
 ### Fixes
 - [collection] Coffeepaste is collected every day by a scheduled task, so posts no longer scroll
   off its 20-post list unseen; a collect that may have missed posts now says so, and the weekly

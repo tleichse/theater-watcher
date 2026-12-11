@@ -82,6 +82,8 @@ class KeywordTests(SimpleTestCase):
             self.assertTrue(matches(INSTITUTION_KEYWORDS, headline), headline)
         self.assertFalse(matches(INSTITUTION_KEYWORDS, 'Edições do TNSJ regressam à Feira do Livro'))
         self.assertFalse(matches(INSTITUTION_KEYWORDS, 'Recursos Humanos'))
+        self.assertFalse(matches(INSTITUTION_KEYWORDS, '9 beatriz pereira'))
+        self.assertTrue(matches(INSTITUTION_KEYWORDS, 'Procura-se atriz'))
         self.assertTrue(matches(TV_NEWS_KEYWORDS, 'SIC prepara nova ficção e já começou a rodagem'))
         self.assertFalse(matches(TV_NEWS_KEYWORDS, 'Audiências: empate marca último dia do mês'))
 
@@ -457,6 +459,30 @@ class CompanySourceTests(TestCase):
             [listing.url for listing in listings],
             ['https://co.pt/oportunidades', 'https://co.pt/noticias/audicoes-2027'],
         )
+
+    def test_site_with_few_links_reads_its_sitemap(self):
+        index = '<sitemapindex><sitemap><loc>https://co.pt/pages-sitemap.xml</loc></sitemap></sitemapindex>'
+        pages = '''<urlset><url><loc>https://co.pt/</loc></url><url><loc>https://co.pt/forma%C3%A7%C3%A3o</loc></url>
+        <url><loc>https://co.pt/workshop-de-voz</loc></url><url><loc>https://co.pt/equipa</loc></url>
+        <url><loc>https://outro.pt/audicoes</loc></url><url><loc>https://co.pt/cartaz.pdf</loc></url></urlset>'''
+        fetcher = fetcher_for({
+            'https://co.pt/': (200, '<div id="app"></div>'),
+            'https://co.pt/sitemap.xml': (200, index),
+            'https://co.pt/pages-sitemap.xml': (200, pages),
+            'https://co.pt/forma%C3%A7%C3%A3o': (200, '<main><h1>Formação</h1></main>'),
+            'https://co.pt/workshop-de-voz': (200, '<main><h1>Workshop de voz</h1></main>'),
+        })
+        listings = list(site_watch.collect(fetcher, {'url': 'https://co.pt/', 'keywords': 'workshop|formaç'}, set()))
+        self.assertEqual(
+            [listing.url for listing in listings],
+            ['https://co.pt/forma%C3%A7%C3%A3o', 'https://co.pt/workshop-de-voz'],
+        )
+
+    def test_site_with_enough_links_skips_its_sitemap(self):
+        homepage = ''.join(f'<a href="/p{n}">Página {n}</a>' for n in range(site_watch.FEW_LINKS))
+        fetcher = fetcher_for({'https://co.pt/': (200, homepage)})
+        list(site_watch.collect(fetcher, {'url': 'https://co.pt/', 'keywords': 'audiç'}, set()))
+        self.assertNotIn('https://co.pt/sitemap.xml', fetcher.session.requested)
 
     def test_site_skips_a_malformed_link(self):
         homepage = """<a href="http://[acf field=link_bilheteira]">Bilhetes</a>

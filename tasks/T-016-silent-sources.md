@@ -131,7 +131,7 @@ it is dated 30 May 2025, so it was past.)
   news archives) or school catalogues. Two more noise sources showed up and were fixed:
   - the address match took the whole path, so every page under Jobra's
     `/cursos-profissionais-com-inscricoes-abertas/` matched; it now uses the last segment only;
-  - `curso` matched inside "Recursos Humanos" (ESMAE's staff pages); it is now `curso`.
+  - `curso` matched inside "Recursos Humanos" (ESMAE's staff pages); it is now `\bcurso`.
   - Ei! Marionetas is in `venues.csv` twice, under its `.com` and `.pt` sites, so it was collected
     twice; the `.com` row (a mirror) is now `collect=no`.
 - **Report:** the extraction part first counted actions created from the backlog as "seen again",

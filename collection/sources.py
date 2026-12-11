@@ -13,7 +13,8 @@ ORGANISATION_FILES = {
 
 INSTITUTION_KEYWORDS = (
     r'audiç|casting|elenco|candidatura|open call|oficina|workshop|formaç|estágio|masterclass'
-    r'|residência|bolsa|intérpret|ator|atriz|actor|actriz|procura|recrut|concurso|seleç|convocat'
+    # \b: 'atriz' alone matched 'Beatriz', a performer's page on Teatro do Frio's sitemap.
+    r'|residência|bolsa|intérpret|\bator|\batriz|\bactor|\bactriz|procura|recrut|concurso|seleç|convocat'
     # \b: 'curso' alone also matched 'Recursos Humanos', linked from almost every institution's site.
     r'|inscriç|laboratório|\bcurso'
 )
@@ -187,6 +188,18 @@ SOURCES = [
         'url': 'https://act-escoladeactores.com/act/proximos-workshops/',
         'adapter': 'rss',
         'config': {'feed_url': 'https://act-escoladeactores.com/feed/', 'fetch_detail': True},
+    },
+    {
+        # The Ministry of Culture's list of open calls; carries GEPAC's notices, whose own site
+        # refuses automated clients (T-018). Music, books, photography and museums are left out.
+        'slug': 'cultura-portugal', 'name': 'Cultura Portugal (apoios)', 'tier': 'B', 'method': 'html',
+        'url': 'https://culturaportugal.gov.pt/pt/criar/apoios/',
+        'adapter': 'html_list',
+        'config': {
+            'list_url': 'https://culturaportugal.gov.pt/pt/criar/apoios/',
+            'link_pattern': r'/pt/criar/apoios/[a-z0-9-]+/[a-z0-9-]+/$',
+            'keywords': r'\|\s*(Artes|Teatro|Cinema|Apoios|Outros)\b',
+        },
     },
     {
         'slug': 'vocare', 'name': 'Conservatório Vocare', 'tier': 'A', 'method': 'html',

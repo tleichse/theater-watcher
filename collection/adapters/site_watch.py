@@ -1,3 +1,4 @@
+import html as html_lib
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -17,6 +18,10 @@ SECTIONS = (
     (r'notícia|noticia|novidade|news|blog|destaque', False),
 )
 MAX_SECTIONS = 3
+# Fewer own links than this on the homepage means its menu is built in JavaScript (T-018).
+FEW_LINKS = 8
+MAX_SITEMAPS = 6
+SITEMAP_LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>')
 REDIRECT = re.compile(
     r'http-equiv=["\']?refresh["\']?\s+content=["\'][^"\']*url=\'?([^"\'>]+)'
     r'|window\.location(?:\.href)?\s*=\s*["\']([^"\']+)',
@@ -50,6 +55,10 @@ def collect(fetcher, config, known_urls):
     # Read the homepage even with a feed: 97 sites had an empty or years-old WordPress feed
     # while their homepage linked current calls.
     links = own_links(soup, homepage)
+    if len(links) < FEW_LINKS:
+        # Teatro do Frio's and Contrapeso's course pages are only reachable through their sitemaps.
+        for url in sitemap_links(fetcher, homepage):
+            links.setdefault(url, [])
     # Calls usually sit one level down, in an "Audições" or "Notícias" section, not on the homepage.
     for section, reread in pick_sections(links):
         try:
@@ -91,6 +100,25 @@ def own_links(soup, page):
             # the first anchor alone missed Visões Úteis's open calls.
             links.setdefault(url, []).append(anchor.get_text(' ', strip=True))
     return links
+
+
+def sitemap_links(fetcher, homepage):
+    locs = _sitemap_locs(fetcher, urljoin(homepage, '/sitemap.xml'))
+    nested = [loc for loc in locs if loc.endswith('.xml')]
+    if nested:
+        locs = [loc for sitemap in nested[:MAX_SITEMAPS] for loc in _sitemap_locs(fetcher, sitemap)]
+    return [
+        loc for loc in locs
+        if _host(loc) == _host(homepage) and loc.rstrip('/') != homepage.rstrip('/') and not _is_file(loc)
+        and not loc.endswith('.xml')
+    ]
+
+
+def _sitemap_locs(fetcher, url):
+    try:
+        return [html_lib.unescape(loc).split('#')[0] for loc in SITEMAP_LOC.findall(fetcher.get(url))]
+    except (requests.HTTPError, Disallowed):
+        return []
 
 
 def pick_sections(links):
