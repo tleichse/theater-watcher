@@ -208,3 +208,7 @@ the steps and reports back. Steps 1 and 9 are the user's call; Claude Code does 
 - **Skipped as stale sites:** Vidas de A a Z (2018), Cirac (2019), Le Persil Noir (2012). Teatro de
   Marionetas do Porto and Astro Fingido showed old pages here, but both are already in the CSV with
   their current sites.
+
+*Note, 2026-12-11 ([T-019](../../tasks/T-019-silent-sources-audit.md)):* Teatro Nacional 21's website
+was blanked: `teatronacional21.pt` now redirects to an online casino, so the domain is no longer
+the company's.

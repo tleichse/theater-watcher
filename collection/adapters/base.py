@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -36,4 +37,11 @@ def page_title(html):
 def matches(keywords, *texts):
     if not keywords:
         return True
-    return any(re.search(keywords, text or '', re.IGNORECASE) for text in texts)
+    # Accents are ignored on both sides: addresses drop them ("abre-inscricoes" on Curtas, whose news
+    # cards are image links with no text), and keywords are written with them ("inscriç").
+    keywords = fold_accents(keywords)
+    return any(re.search(keywords, fold_accents(text or ''), re.IGNORECASE) for text in texts)
+
+
+def fold_accents(text):
+    return ''.join(char for char in unicodedata.normalize('NFD', text) if not unicodedata.combining(char))

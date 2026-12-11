@@ -19,6 +19,9 @@ the task to `done`. -->
   new course and call pages on them are found.
 
 ### Fixes
+- [collection] Call pages whose address has no accents ("inscricoes", "audicoes") are now found,
+  and sites that moved to a new address are read where they now live. Curtas Vila do Conde's
+  calls are collected from its festival site, and 11 dead or hijacked sites are no longer visited.
 - [collection] Coffeepaste is collected every day by a scheduled task, so posts no longer scroll
   off its 20-post list unseen; a collect that may have missed posts now says so, and the weekly
   report lists gaps found by the daily runs. 16 missed posts since late September were recovered.

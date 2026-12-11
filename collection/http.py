@@ -22,6 +22,8 @@ class Fetcher:
         self._robots = {}
         self._last_request = {}
         self.pages = 0
+        # The address the last request ended at, after redirects.
+        self.last_url = None
 
     def get(self, url, **params):
         response = self._request('GET', url, params=params or None)
@@ -42,6 +44,7 @@ class Fetcher:
         self._wait(origin, robots)
         response = self.session.request(method, url, timeout=TIMEOUT, **kwargs)
         self.pages += 1
+        self.last_url = response.url
         self._last_request[origin] = self.clock()
         response.raise_for_status()
         return response

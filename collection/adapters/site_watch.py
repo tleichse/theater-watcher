@@ -30,8 +30,10 @@ REDIRECT = re.compile(
 
 
 def collect(fetcher, config, known_urls):
-    homepage = config['url']
-    html = fetcher.get(homepage)
+    html = fetcher.get(config['url'])
+    # The site may have moved to another host (FIMP's www.fimp.pt sends to 2026.fimp.pt, FEST's
+    # to site.fest.pt); links are kept by host, so they must be judged against where it landed.
+    homepage = fetcher.last_url
     # A stub that only redirects (Tarumba's homepage sends to /2026/, Baal 17's to /_www/).
     redirect = REDIRECT.search(html) if len(html) < 3000 else None
     if redirect:

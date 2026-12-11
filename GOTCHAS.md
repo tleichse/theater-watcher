@@ -136,6 +136,28 @@ before adding it.
 **Recurred:** 2026-12-11, [T-018](tasks/T-018-javascript-sites.md): `atriz` matched
 `9-beatriz-pereira`, a performer's page in Teatro do Frio's sitemap, once sitemaps were read. `ator`,
 `atriz`, `actor` and `actriz` are now anchored with `\b` too.
+**Recurred:** 2026-12-11, [T-019](tasks/T-019-silent-sources-audit.md): `formaç` matched
+"In**formaç**ões" (Theatro Circo's only listing was its *Informações* page), and once accents were
+ignored, `seleç` matched "filmes **selec**ionados" on festival sites. Now `\bformaç` and `seleção`.
+
+### Addresses carry no accents, so accented keywords missed them
+Keywords are written with accents (`inscriç`, `audiç`, `formaç`) and were matched as written, but
+addresses drop them: Curtas's news cards are image links with no text, and their address
+(`…-abre-inscricoes-para-a-35a-edicao/`) never matched `inscriç`. ACT's 2027 multicamera course,
+Voices Media's `/audicoes-de-voz` and Monstra's `/inscricoes/` were missed the same way when the
+link text didn't match. Found in [T-019](tasks/T-019-silent-sources-audit.md).
+**Fix:** `matches` folds accents on both sides before matching, so write keywords with accents as
+before; check a new stem against its unaccented form too ("informacoes").
+
+### A source's homepage moved to another host and every link was dropped
+`site_watch` keeps only links on the source's own host. When the homepage redirects elsewhere
+(`www.fimp.pt` → `2026.fimp.pt`, `fest.pt` → `site.fest.pt`, Loop Audiovisual to `loopstudio.pt`),
+every link was judged against the old host and dropped. A portal is the same problem without a
+redirect: `www.curtas.pt` only links to `festival.curtas.pt` and other subdomains. Found in
+[T-019](tasks/T-019-silent-sources-audit.md).
+**Fix:** `site_watch` reads the site where the redirect landed (`Fetcher.last_url`). A portal gets
+the real site as its address in the CSV. A redirect can also mean the domain changed hands:
+Teatro Nacional 21's now lands on a casino, so check where a moved site lands before trusting it.
 
 ### GEPAC's site refuses automated clients
 `gepac.gov.pt` is a Nuxt app whose content comes from a CMS API, but CloudFront answers a

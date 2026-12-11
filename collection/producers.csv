@@ -6,7 +6,7 @@ name,kind,region,website,collect,lists,last_active
 7SENTIDOS,producer,north,http://www.setesentidos.com,,cineguia,
 A PEQUENA TÚLIPA,producer,north,https://apequenatulipa.pt/,,cineguia,2025
 Absoluteface,casting,centre,https://www.absoluteface.com/,,manual-agencies-2026,2026
-Addvoices,dubbing,,https://addvoices.com/,,manual-dubbing-2026,
+Addvoices,dubbing,,https://addvoices.com/,no,manual-dubbing-2026,
 Adesiva,producer,centre,https://adesiva.pt,,pfc-directory,2022
 Agente a Norte,producer,north,http://www.agenteanorte.com,,pfc-directory;cineguia,2025
 "AGFILMS, Film & Photo Productions",producer,centre,http://www.agfilms.tv,,pfc-directory;cineguia,2026
@@ -37,7 +37,7 @@ Arrepio Produções,producer,north,http://www.arrepio.com,,pfc-directory,2025
 ARTE FOTOGRAFICA,producer,,http://www.artefotografica.pt,,cineguia,
 ARTIST KEY,casting,centre,https://www.artist-key.com/,,cineguia,
 Audio In,dubbing,,https://audioin.pt/,,manual-dubbing-2026,
-AV MASTER,producer,centre,http://www.avmaster.net,,cineguia,
+AV MASTER,producer,centre,http://www.avmaster.net,no,cineguia,
 AV82,producer,north,https://av82studio.com/,,pfc-directory,2025
 Azores Film Commission,funder,islands,,,cineguia,
 "B'lizzard - Criatividade, Comunicação e Serviços, LDA",producer,centre,http://b-lizzard.pt/,,cineguia,
@@ -159,7 +159,7 @@ GARRETT S.A.,producer,centre,https://garrett.pt/,,cineguia,2026
 GATO VADIO FILMS,producer,centre,,,cineguia,
 GERAÇÃO RADICAL,casting,centre,http://www.geracaoradical.com,,cineguia,2026
 GGS Productions,producer,centre,https://ggsproductions.com/,,cineguia,
-GLAM,casting,centre,http://www.glam.com.pt/,,cineguia,
+GLAM,casting,centre,http://www.glam.com.pt/,no,cineguia,
 GMK,producer,centre,,,cineguia,
 Go To,producer,,http://www.go-to.pt/,,gedipe;apit-2026;cineguia,2026
 Go TV / Reed,producer,,https://reed.pt/,,gedipe;apit-2026,2026
@@ -276,14 +276,14 @@ People Stars,casting,centre,https://www.peoplestars-agency.com/,no,manual-agenci
 Perform Europe,funder,,https://performeurope.eu/,no,manual-funders-2026,2026
 "Persona Non Grata Pictures, Lda",producer,,https://www.pngpictures.com/pt,,gedipe;cineguia,
 Picturesque Choice LDA (THE MAKKINA),producer,centre,https://themakkina.com/,no,pfc-directory,2025
-Pim Pam Pum,dubbing,,https://pimpampum.pt/,,manual-dubbing-2026,
+Pim Pam Pum,dubbing,,https://pimpampum.pt/,no,manual-dubbing-2026,
 Pixbee,producer,north,http://www.pixbee.pt,,pfc-directory,2022
 PIXEL POSION,producer,centre,https://www.pixelpoison.me/,,pfc-directory,2025
 PLAY AUDIOVISUAIS,producer,north,https://www.playaudiovisuais.com/,,cineguia,
 Playground,producer,centre,https://en.theplayground.pt/,,pfc-directory;cineguia,2022
 PlaySolutions Audiovisuais,producer,,https://playsolutionsaudiovisuais.pt/,,apit-2026,2026
 PLOT TWIST,casting,,,,cineguia,
-PLURAL Entertainment,producer,,http://www.pluralportugal.pt/,,cineguia,
+PLURAL Entertainment,producer,,http://www.pluralportugal.pt/,no,cineguia,
 POLYCORDFILMWORKS,producer,centre,http://www.polycordfilmworks.com/,,cineguia,
 "PORT – Portugueses Online – Meios de Comunicação, Lda",producer,north,https://portugueses.online/,,pfc-directory,2022
 Porto Cabo,producer,,,,apit-2026,2026
@@ -291,7 +291,7 @@ Porto Film Commission,funder,north,https://filmaporto.pt/,,cineguia,
 Portugal Film Commission,funder,,https://portugalfilmcommission.com/,no,cineguia,
 Portugal Multimédia,producer,centre,,,cineguia,
 PRETOS,producer,centre,,,pfc-directory,2024
-PRIMEIRA IDADE,producer,centre,http://www.primeira-idade.pt/,,cineguia,
+PRIMEIRA IDADE,producer,centre,http://www.primeira-idade.pt/,no,cineguia,
 PRIS Audiovisuais SA,producer,,https://www.pris.pt/,,gedipe,2026
 Produções Clandestinas,producer,,http://www.producoesclandestinas.com/,,gedipe;apit-2026,2026
 Produções Fictícias,producer,centre,https://producoesficticias.pt/,,gedipe;apit-2026;pfc-directory,2026
@@ -367,7 +367,7 @@ TERRATREME FILMES,producer,centre,https://terratreme.pt,,pfc-directory;cineguia,
 The Lisbon Fixers,producer,centre,https://www.thelisbonfixers.com/,,cineguia,2020
 theCREW - Audiovisuais,producer,north,http://www.thecrew.pt,no,cineguia,
 TOM AND JELLY,producer,centre,,,cineguia,
-Toolbox Portugal,casting,north,https://www.toolboxportugal.com/,,pfc-directory,2022
+Toolbox Portugal,casting,north,https://www.toolboxportugal.com/,no,pfc-directory,2022
 TRAVELLING FILMS,producer,centre,https://travellingfilms.pt/,,cineguia,
 TRIX,producer,centre,https://www.trix.pt/,,cineguia,
 TRUE SPARKLE,casting,centre,,,cineguia,
@@ -393,7 +393,7 @@ VO’ARTE,producer,centre,https://voarte.com/,,cineguia,2026
 Voices & Media Solutions,dubbing,,https://www.voicesmediasolutions.com/pt,,manual-dubbing-2026,
 Volf Entertainment,producer,,https://www.volf.pt/,,apit-2026,2026
 Voz-Off,dubbing,,https://voz-off.com/,,manual-dubbing-2026,
-VSI Lisbon,dubbing,,https://www.vsi.tv/lisbon,,manual-dubbing-2026,
+VSI Lisbon,dubbing,,https://www.vsi.tv/lisbon,no,manual-dubbing-2026,
 W H Y N O T LISBON,casting,centre,https://www.whynotlisbon.pt/,,cineguia,
 We Are Action,producer,centre,https://www.weareaction.pt/,,pfc-directory;cineguia,2024
 WE ARE BOLDER,producer,centre,https://wearebolder.pt/,,cineguia,

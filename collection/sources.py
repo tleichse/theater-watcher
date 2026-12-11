@@ -12,9 +12,11 @@ ORGANISATION_FILES = {
 }
 
 INSTITUTION_KEYWORDS = (
-    r'audiç|casting|elenco|candidatura|open call|oficina|workshop|formaç|estágio|masterclass'
+    # \b: 'formaç' alone matched 'Informações'; 'seleção', not 'seleç', which matched 'filmes
+    # selecionados' once accents were ignored (T-019).
+    r'audiç|casting|elenco|candidatura|open call|oficina|workshop|\bformaç|estágio|masterclass'
     # \b: 'atriz' alone matched 'Beatriz', a performer's page on Teatro do Frio's sitemap.
-    r'|residência|bolsa|intérpret|\bator|\batriz|\bactor|\bactriz|procura|recrut|concurso|seleç|convocat'
+    r'|residência|bolsa|intérpret|\bator|\batriz|\bactor|\bactriz|procura|recrut|concurso|seleção|convocat'
     # \b: 'curso' alone also matched 'Recursos Humanos', linked from almost every institution's site.
     r'|inscriç|laboratório|\bcurso'
 )

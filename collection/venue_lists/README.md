@@ -98,3 +98,8 @@ amateur theatre festivals beyond those in the open dataset.
 `municipio.*` hosts. Councils also use their plain name (`paredesdecoura.pt`, `sesimbra.pt`) or
 `mun-*.pt` (`mun-montijo.pt`); those three venues now have `collect` set to `no`. Check for this when
 adding venues.
+
+*Note, 2026-12-11 ([T-019](../../tasks/T-019-silent-sources-audit.md)):* Curtas Vila do Conde's website
+is now `festival.curtas.pt`: `www.curtas.pt` is a portal that only links to its subdomains, so
+nothing on it was ever followed. `collect` set to `no` on 3in1 Film Fest and Armazém 8 (404) and
+TEMPO Portimão (a placeholder image).

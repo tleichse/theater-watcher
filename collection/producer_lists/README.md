@@ -169,3 +169,9 @@ and the incentives, and sometimes pass on castings. Portugal Film Commission is 
 `film-commission` source and Lisboa's and Elvas's pages are on council sites, so those three have
 `collect` set to `no`. Centro de Portugal is listed twice on Cineguia (`cpfc.pt` and
 `cportugalfilmcommission.pt`); it's kept once. The Algarve and Azores sites didn't load.
+
+*Note, 2026-12-11 ([T-019](../../tasks/T-019-silent-sources-audit.md)):* `collect` set to `no` where the
+site is gone or isn't the company's anymore: Addvoices (a parked domain), AV MASTER (redirects to
+its Facebook page), GLAM, PRIMEIRA IDADE, Pim Pam Pum and PLURAL Entertainment (empty pages; Plural
+is collected as `plural-casting`), VSI Lisbon (its `/lisbon` page is a 404). Toolbox Portugal is an
+equipment rental shop, not a casting service.

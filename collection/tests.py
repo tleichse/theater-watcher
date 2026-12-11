@@ -22,8 +22,9 @@ from .sources import ORGANISATION_FILES, SOURCES, company_sources, load_organisa
 
 
 class FakeResponse:
-    def __init__(self, status_code, text, headers=None):
+    def __init__(self, status_code, text, headers=None, url=None):
         self.status_code = status_code
+        self.url = url
         self.content = text.encode('utf-8')
         self.headers = headers or {'Content-Type': 'text/html; charset=utf-8'}
         self.encoding = 'utf-8' if 'charset' in self.headers.get('Content-Type', '') else 'ISO-8859-1'
@@ -41,8 +42,9 @@ class FakeResponse:
 
 
 class FakeSession:
-    def __init__(self, pages):
+    def __init__(self, pages, redirects=None):
         self.pages = pages
+        self.redirects = redirects or {}
         self.headers = {}
         self.requested = []
 
@@ -51,12 +53,13 @@ class FakeSession:
 
     def request(self, method, url, timeout=None, params=None):
         self.requested.append(url)
-        status, text, *headers = self.pages.get(url, (404, ''))
-        return FakeResponse(status, text, *headers)
+        final = self.redirects.get(url, url)
+        status, text, *headers = self.pages.get(final, (404, ''))
+        return FakeResponse(status, text, *headers, url=final)
 
 
-def fetcher_for(pages):
-    return Fetcher(session=FakeSession(pages), sleep=lambda seconds: None)
+def fetcher_for(pages, redirects=None):
+    return Fetcher(session=FakeSession(pages, redirects), sleep=lambda seconds: None)
 
 
 RSS = """<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
@@ -84,6 +87,11 @@ class KeywordTests(SimpleTestCase):
         self.assertFalse(matches(INSTITUTION_KEYWORDS, 'Recursos Humanos'))
         self.assertFalse(matches(INSTITUTION_KEYWORDS, '9 beatriz pereira'))
         self.assertTrue(matches(INSTITUTION_KEYWORDS, 'Procura-se atriz'))
+        # Addresses carry no accents (T-019).
+        for slug in ['2026 curtas vila do conde abre inscricoes para a 35a edicao', 'audicoes de voz', 'formacao']:
+            self.assertTrue(matches(INSTITUTION_KEYWORDS, slug), slug)
+        for text in ['Informações', 'marcacoes informacoes', 'filmes selecionados 2026']:
+            self.assertFalse(matches(INSTITUTION_KEYWORDS, text), text)
         self.assertTrue(matches(TV_NEWS_KEYWORDS, 'SIC prepara nova ficção e já começou a rodagem'))
         self.assertFalse(matches(TV_NEWS_KEYWORDS, 'Audiências: empate marca último dia do mês'))
 
@@ -513,6 +521,21 @@ class CompanySourceTests(TestCase):
         })
         listings = list(site_watch.collect(fetcher, {'url': 'https://co.pt/', 'keywords': 'audiç'}, set()))
         self.assertEqual([listing.url for listing in listings], ['https://co.pt/2026/audicoes'])
+
+    def test_site_moved_to_another_host_is_read_where_it_landed(self):
+        fetcher = fetcher_for(
+            {
+                'https://2026.co.pt/': (200, '<a href="/oficinas">Oficinas</a><a href="https://co.pt/arquivo">Arquivo</a>'),
+                'https://2026.co.pt/oficinas': (200, '<main><h1>Oficinas</h1><a href="/oficinas/marionetas">Oficina de marionetas</a></main>'),
+                'https://2026.co.pt/oficinas/marionetas': (200, '<main><h1>Oficina de marionetas</h1></main>'),
+            },
+            redirects={'https://co.pt/': 'https://2026.co.pt/'},
+        )
+        listings = list(site_watch.collect(fetcher, {'url': 'https://co.pt/', 'keywords': 'oficina'}, set()))
+        self.assertEqual(
+            [listing.url for listing in listings],
+            ['https://2026.co.pt/oficinas', 'https://2026.co.pt/oficinas/marionetas'],
+        )
 
     def test_site_without_a_feed_follows_matching_own_links(self):
         homepage = """<a href="/noticias/audicoes-2027">Audições 2027</a>
