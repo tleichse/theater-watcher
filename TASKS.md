@@ -31,3 +31,4 @@ one merged later renumbers its task.
 | T-018 | Read sources whose pages are built in JavaScript | done | collection | [T-018](tasks/T-018-javascript-sites.md) |
 | T-019 | Audit the sources that are reached but never produce anything | done | collection | [T-019](tasks/T-019-silent-sources-audit.md) |
 | T-020 | Collect casting posts from chosen Instagram accounts | new | collection | [T-020](tasks/T-020-instagram-accounts.md) |
+| T-021 | Widen the Portuguese keywords that pick call pages | done | collection | [T-021](tasks/T-021-portuguese-keywords.md) |

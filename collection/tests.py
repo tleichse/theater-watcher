@@ -92,6 +92,28 @@ class KeywordTests(SimpleTestCase):
             self.assertTrue(matches(INSTITUTION_KEYWORDS, slug), slug)
         for text in ['Informações', 'marcacoes informacoes', 'filmes selecionados 2026']:
             self.assertFalse(matches(INSTITUTION_KEYWORDS, text), text)
+        # Approved calls the list missed before T-021, and the measured noise it must still skip.
+        for headline in [
+            'Chamada aberta Binário — nova criação performativa',
+            'Performers para anfitrião de experiência imersiva',
+            'Apoio à circulação internacional de artistas',
+            'Programa de apoio a criacao artistica contemporanea',
+            'Fundo de Apoio ao Cinema',
+            'Fundo Europeu de Festivais para Artistas Emergentes',
+            'BOUNCE#6 — mentoria europeia para artistas de circo',
+            'Procuramos locutores para banco de vozes',
+            'Figurantes para série da RTP',
+        ]:
+            self.assertTrue(matches(INSTITUTION_KEYWORDS, headline), headline)
+        for text in [
+            'Monólogo de uma mulher chamada Maria',
+            'Espetáculos disponíveis para circulação',
+            'Parcerias e Apoios',
+            'Filha da Água vence prémio principal',
+            'Teatro das Figuras',
+            'O fundo do mar',
+        ]:
+            self.assertFalse(matches(INSTITUTION_KEYWORDS, text), text)
         self.assertTrue(matches(TV_NEWS_KEYWORDS, 'SIC prepara nova ficção e já começou a rodagem'))
         self.assertFalse(matches(TV_NEWS_KEYWORDS, 'Audiências: empate marca último dia do mês'))
 

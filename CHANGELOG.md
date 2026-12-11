@@ -17,6 +17,9 @@ the task to `done`. -->
 ### Enhancements
 - [collection] Sites whose menus are built in JavaScript are now read through their sitemaps, so
   new course and call pages on them are found.
+- [collection] Company, producer, venue and school sites are searched with more Portuguese call
+  wording (*chamada aberta*, *programa de apoio*, *figurantes*, *locução*, *mentoria* and others),
+  so funding calls, extras castings and voice castings worded that way are found.
 
 ### Fixes
 - [collection] Call pages whose address has no accents ("inscricoes", "audicoes") are now found,

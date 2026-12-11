@@ -169,3 +169,7 @@ today's date that ends with `→ folded into T-XXX`. -->
 - "let's do 1, 3, 4, and then 2 (i would need to work on a lot for this last one)"
   → [T-017](tasks/T-017-coffeepaste-no-gaps.md), [T-018](tasks/T-018-javascript-sites.md),
   [T-019](tasks/T-019-silent-sources-audit.md), [T-020](tasks/T-020-instagram-accounts.md)
+- "what do you think about the keywords we are using to get the listings? Do you think we are being
+  exhaustive enough?" then "let's go with the portuguese words. I'mokay with having more words and
+  having more trash, because it then goes through the extractor"
+  → [T-021](tasks/T-021-portuguese-keywords.md)

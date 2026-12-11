@@ -19,6 +19,13 @@ INSTITUTION_KEYWORDS = (
     r'|residência|bolsa|intérpret|\bator|\batriz|\bactor|\bactriz|procura|recrut|concurso|seleção|convocat'
     # \b: 'curso' alone also matched 'Recursos Humanos', linked from almost every institution's site.
     r'|inscriç|laboratório|\bcurso'
+    # Wording of calls the list above missed (T-021). Bare 'chamada' matched "uma mulher chamada
+    # Maria"; 'circulação', 'apoios' and 'prémio' were left out: touring dossiers, sponsor pages and
+    # award winners' news.
+    r'|chamada aberta|chamada para|figuraç|figurante|mentoria|performer|talento|programa de apoio'
+    r'|apoio (à|ao|aos|às)\b|\bfundo (de|europeu|para)\b|internacionaliza|\btreino|oportunidade'
+    r'|locuç|locutor|voz off|banco de voz|dobragem|\bvagas?\b|precisa-se|precisamos|\baulas?\b'
+    r'|jovens criadores|artistas emergentes'
 )
 TV_NEWS_KEYWORDS = (
     r'casting|elenco|audiç|gravaç|gravar|nova novela|nova série|arranc|figura|procura|recrut'
